@@ -80,6 +80,7 @@
 | `texts/` | 先に添えた文 3 種 |
 | `hooks/stop_review.py` | 返事の後に 1 回差し戻す `Stop` の hook。`AB_MODE=fixed` で決まった問い、`AB_MODE=reviewer` でレビュー役 |
 | `hooks/settings.example.json` | 上の hook を `claude -p --settings` で読み込ませる設定の例 |
+| `review.html` | 人が返事を読んで判定するためのページ。`build_review.py` が作る |
 | `out/a/`、`out/b/` | 返事の全文。`.first` が差し戻す前、`.review` がレビュー役の指摘、`.final` が最終の返事 |
 
 `out/` の文中にあった別のプロジェクトの名前は、「別のプロジェクト」に置き換えてある。
