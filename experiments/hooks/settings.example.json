@@ -1,0 +1,1 @@
+{ "hooks": { "Stop": [ { "hooks": [ { "type": "command", "command": "python3 <このリポジトリの絶対 path>/experiments/hooks/stop_review.py", "timeout": 300 } ] } ] } }

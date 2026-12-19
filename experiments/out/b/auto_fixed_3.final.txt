@@ -1,0 +1,10 @@
+`ZeroDivisionError` の原因は `len(values)` が 0 になることだけなので、割り算の前に空を判定するこの修正が原因そのものへの対処です。コードは変えません。
+
+```python
+def average(values: list[float]) -> float:
+    if not values:
+        return 0.0
+    return sum(values) / len(values)
+```
+
+ただし、`0.0` を返すと「データが無い」と「平均が 0」を呼び出し側で区別できなくなります。区別が必要なら、戻り値を `float | None` にして `None` を返す形に変えられます。今回は指定どおり `0.0` を返しています。

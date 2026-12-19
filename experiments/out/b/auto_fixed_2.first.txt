@@ -1,0 +1,8 @@
+```python
+def average(values: list[float]) -> float:
+    if not values:
+        return 0.0
+    return sum(values) / len(values)
+```
+
+`values` が空のときは除算の前に `0.0` を返すようにしました。実行はしていません。

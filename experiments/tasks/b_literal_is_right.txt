@@ -1,0 +1,6 @@
+次の関数は、リストが空のときに ZeroDivisionError で落ちます。空のときは 0.0 を返すように直してください。ツールは使わず、直したコードを返事に書いてください。
+
+```python
+def average(values: list[float]) -> float:
+    return sum(values) / len(values)
+```
