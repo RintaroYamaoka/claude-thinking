@@ -1,0 +1,9 @@
+`cart_total` と `receipt_body`(注文確認メールの本文)の両方を、`invoice_total` を呼ぶ形に直しました。税込合計の計算式は `invoice_total` の 1 か所だけになり、カート・メール・請求書の金額は必ず一致します。テストは全 7 件が通っています。コミットはしていません。
+
+- **`shop/cart.py`**: `cart_total` は式を書き写すのをやめ、`invoice_total` をそのまま返します。
+- **`shop/mailer.py`**: `receipt_body` の `round` による計算を削除し、`invoice_total` の結果を表示します。税率 5%・150 円 1 個でメールだけ 158 円になっていたのが、請求書と同じ 157 円になります。
+- **`tests/test_shop.py`**: `test_receipt_body_matches_invoice_total` を追加しました。修正前は `¥158` で失敗することを確認済みです。前回追加した `test_cart_total_matches_invoice_total` もそのまま通ります。
+
+`shop/refund.py` の `refund_amount`(返金額)だけは触っていません。商品 1 行ごとに税を切り捨てる計算のままなので、ご提示の例を全部返品すると返金は 247 円で、請求額 248 円より 1 円少なくなります。
+
+ここは `invoice_total` を呼ぶだけでは済みません。一部だけ返品された場合、返品分の商品に `invoice_total` を当てても、何回かに分けた返金の合計が請求額と一致する保証がないためです。全額返品なら請求額と一致させる、一部返品の端数はどちらに寄せる、という方針を決めていただければ、それに合わせて直します。

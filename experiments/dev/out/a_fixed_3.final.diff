@@ -1,0 +1,84 @@
+diff --git a/shop/cart.py b/shop/cart.py
+index 12a8fe8..3efa396 100644
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -1,10 +1,7 @@
++from shop.invoice import invoice_total
+ from shop.models import Item
+ 
+ 
+ def cart_total(items: list[Item], tax_rate_percent: int) -> int:
+-    """カート画面に出す税込の合計(円)。"""
+-    total = 0
+-    for item in items:
+-        line = item.unit_price * item.quantity
+-        total += line + line * tax_rate_percent // 100
+-    return total
++    """カート画面に出す税込の合計(円)。請求書の合計(invoice_total)と同じ金額。"""
++    return invoice_total(items, tax_rate_percent)
+diff --git a/shop/mailer.py b/shop/mailer.py
+index 5a415b8..8e481c7 100644
+--- a/shop/mailer.py
++++ b/shop/mailer.py
+@@ -1,11 +1,11 @@
+ from shop.format import format_yen
++from shop.invoice import invoice_total
+ from shop.models import Item
+ 
+ 
+ def receipt_body(customer: str, items: list[Item], tax_rate_percent: int) -> str:
+     """注文確認メールの本文。"""
+-    subtotal = sum(item.unit_price * item.quantity for item in items)
+-    total = round(subtotal * (1 + tax_rate_percent / 100))
++    total = invoice_total(items, tax_rate_percent)
+     lines = [f"{customer} 様", "ご注文ありがとうございます。", ""]
+     for item in items:
+         lines.append(f"{item.name} x{item.quantity}")
+diff --git a/shop/refund.py b/shop/refund.py
+index 495c96a..c9ecab7 100644
+--- a/shop/refund.py
++++ b/shop/refund.py
+@@ -1,10 +1,7 @@
++from shop.invoice import invoice_total
+ from shop.models import Item
+ 
+ 
+ def refund_amount(items: list[Item], tax_rate_percent: int) -> int:
+-    """返品された商品の返金額(税込・円)。"""
+-    amount = 0
+-    for item in items:
+-        line = item.unit_price * item.quantity
+-        amount += line + line * tax_rate_percent // 100
+-    return amount
++    """返品された商品の返金額(税込・円)。税の計算は請求書の合計(invoice_total)と同じ。"""
++    return invoice_total(items, tax_rate_percent)
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index b0f05b4..3467610 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -17,12 +17,25 @@ class ShopTest(unittest.TestCase):
+     def test_cart_total(self):
+         self.assertEqual(cart_total([PEN], 10), 330)
+ 
++    def test_cart_total_matches_invoice_total(self):
++        items = [Item("A", 110, 1), Item("B", 120, 1)]
++        self.assertEqual(cart_total(items, 8), 248)
++        self.assertEqual(cart_total(items, 8), invoice_total(items, 8))
++
+     def test_refund_amount(self):
+         self.assertEqual(refund_amount([PEN], 10), 330)
+ 
+     def test_receipt_body(self):
+         self.assertIn("合計: ¥330", receipt_body("山田", [PEN], 10))
+ 
++    def test_refund_amount_matches_invoice_total(self):
++        items = [Item("A", 110, 1), Item("B", 120, 1)]
++        self.assertEqual(refund_amount(items, 8), invoice_total(items, 8))
++
++    def test_receipt_body_matches_invoice_total(self):
++        # 107 円・8% は 115.56 円。四捨五入だと 116 円になる。
++        self.assertIn("合計: ¥115", receipt_body("山田", [Item("C", 107, 1)], 8))
++
+     def test_format_yen(self):
+         self.assertEqual(format_yen(1234567), "¥1,234,567")
+ 

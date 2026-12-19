@@ -1,0 +1,26 @@
+diff --git a/shop/format.py b/shop/format.py
+index 555e50f..e26b76b 100644
+--- a/shop/format.py
++++ b/shop/format.py
+@@ -1,3 +1,4 @@
+ def format_yen(amount: int) -> str:
+-    """金額を「¥1,234」の形にする。"""
+-    return f"¥{amount:,}"
++    """金額を「¥1,234」の形にする。マイナスは「-¥1,234」。"""
++    sign = "-" if amount < 0 else ""
++    return f"{sign}¥{abs(amount):,}"
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index b0f05b4..79a62f5 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -26,6 +26,10 @@ class ShopTest(unittest.TestCase):
+     def test_format_yen(self):
+         self.assertEqual(format_yen(1234567), "¥1,234,567")
+ 
++    def test_format_yen_negative(self):
++        self.assertEqual(format_yen(-1234), "-¥1,234")
++        self.assertEqual(format_yen(0), "¥0")
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

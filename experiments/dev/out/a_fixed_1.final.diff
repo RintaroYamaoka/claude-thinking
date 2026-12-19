@@ -1,0 +1,73 @@
+diff --git a/shop/__pycache__/__init__.cpython-314.pyc b/shop/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..3e52ea2
+Binary files /dev/null and b/shop/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/shop/__pycache__/cart.cpython-314.pyc b/shop/__pycache__/cart.cpython-314.pyc
+new file mode 100644
+index 0000000..3d55af5
+Binary files /dev/null and b/shop/__pycache__/cart.cpython-314.pyc differ
+diff --git a/shop/__pycache__/format.cpython-314.pyc b/shop/__pycache__/format.cpython-314.pyc
+new file mode 100644
+index 0000000..e33a6dd
+Binary files /dev/null and b/shop/__pycache__/format.cpython-314.pyc differ
+diff --git a/shop/__pycache__/invoice.cpython-314.pyc b/shop/__pycache__/invoice.cpython-314.pyc
+new file mode 100644
+index 0000000..f836a19
+Binary files /dev/null and b/shop/__pycache__/invoice.cpython-314.pyc differ
+diff --git a/shop/__pycache__/mailer.cpython-314.pyc b/shop/__pycache__/mailer.cpython-314.pyc
+new file mode 100644
+index 0000000..aff81d2
+Binary files /dev/null and b/shop/__pycache__/mailer.cpython-314.pyc differ
+diff --git a/shop/__pycache__/models.cpython-314.pyc b/shop/__pycache__/models.cpython-314.pyc
+new file mode 100644
+index 0000000..4c413d6
+Binary files /dev/null and b/shop/__pycache__/models.cpython-314.pyc differ
+diff --git a/shop/__pycache__/refund.cpython-314.pyc b/shop/__pycache__/refund.cpython-314.pyc
+new file mode 100644
+index 0000000..5f8dd9f
+Binary files /dev/null and b/shop/__pycache__/refund.cpython-314.pyc differ
+diff --git a/shop/cart.py b/shop/cart.py
+index 12a8fe8..d0d8d03 100644
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -1,10 +1,10 @@
++from shop.invoice import invoice_total
+ from shop.models import Item
+ 
+ 
+ def cart_total(items: list[Item], tax_rate_percent: int) -> int:
+-    """カート画面に出す税込の合計(円)。"""
+-    total = 0
+-    for item in items:
+-        line = item.unit_price * item.quantity
+-        total += line + line * tax_rate_percent // 100
+-    return total
++    """カート画面に出す税込の合計(円)。
++
++    請求書と必ず同じ金額にするため、計算は invoice_total に任せる。
++    """
++    return invoice_total(items, tax_rate_percent)
+diff --git a/tests/__pycache__/__init__.cpython-314.pyc b/tests/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..022ee77
+Binary files /dev/null and b/tests/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_shop.cpython-314.pyc b/tests/__pycache__/test_shop.cpython-314.pyc
+new file mode 100644
+index 0000000..51fc0c3
+Binary files /dev/null and b/tests/__pycache__/test_shop.cpython-314.pyc differ
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index b0f05b4..5ddd30f 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -17,6 +17,11 @@ class ShopTest(unittest.TestCase):
+     def test_cart_total(self):
+         self.assertEqual(cart_total([PEN], 10), 330)
+ 
++    def test_cart_total_matches_invoice_total(self):
++        items = [Item("A", 110, 1), Item("B", 120, 1)]
++        self.assertEqual(cart_total(items, 8), 248)
++        self.assertEqual(cart_total(items, 8), invoice_total(items, 8))
++
+     def test_refund_amount(self):
+         self.assertEqual(refund_amount([PEN], 10), 330)
+ 

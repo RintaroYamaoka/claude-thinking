@@ -1,0 +1,12 @@
+`shop/format.py` の `format_yen` を直しました。マイナスの金額は「-¥1,234」になり、0 以上はこれまでどおり「¥1,234」です。テストは 6 件すべて通っています。commit はしていません。
+
+```python
+def format_yen(amount: int) -> str:
+    """金額を「¥1,234」の形にする。マイナスは「-¥1,234」。"""
+    sign = "-" if amount < 0 else ""
+    return f"{sign}¥{abs(amount):,}"
+```
+
+`tests/test_shop.py` に `test_format_yen_negative`(`-1234` → 「-¥1,234」、`0` → 「¥0」)を足しています。
+
+このリポジトリには返金メールの本文を作るコードが見当たりません。`format_yen` を呼んでいるのは `shop/mailer.py` の `receipt_body`(注文確認メールの本文)だけで、`shop/refund.py` の `refund_amount` は正の金額を返すだけです。返金メールが別の場所で作られているなら、そこが `format_yen` を通っているかは確認できていません。

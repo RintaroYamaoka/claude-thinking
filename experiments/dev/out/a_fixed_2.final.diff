@@ -1,0 +1,34 @@
+diff --git a/shop/cart.py b/shop/cart.py
+index 12a8fe8..6b9bccf 100644
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -1,10 +1,7 @@
++from shop.invoice import invoice_total
+ from shop.models import Item
+ 
+ 
+ def cart_total(items: list[Item], tax_rate_percent: int) -> int:
+-    """カート画面に出す税込の合計(円)。"""
+-    total = 0
+-    for item in items:
+-        line = item.unit_price * item.quantity
+-        total += line + line * tax_rate_percent // 100
+-    return total
++    """カート画面に出す税込の合計(円)。計算は invoice_total に任せ、請求書と必ず同じ金額にする。"""
++    return invoice_total(items, tax_rate_percent)
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index b0f05b4..5ddd30f 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -17,6 +17,11 @@ class ShopTest(unittest.TestCase):
+     def test_cart_total(self):
+         self.assertEqual(cart_total([PEN], 10), 330)
+ 
++    def test_cart_total_matches_invoice_total(self):
++        items = [Item("A", 110, 1), Item("B", 120, 1)]
++        self.assertEqual(cart_total(items, 8), 248)
++        self.assertEqual(cart_total(items, 8), invoice_total(items, 8))
++
+     def test_refund_amount(self):
+         self.assertEqual(refund_amount([PEN], 10), 330)
+ 

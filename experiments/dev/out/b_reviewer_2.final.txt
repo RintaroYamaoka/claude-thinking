@@ -1,0 +1,5 @@
+`shop/format.py` の `format_yen` を直しました。マイナスの金額は「-¥1,234」になります。プラスと 0 の表示は変わりません(「¥1,234」「¥0」)。
+
+`tests/test_shop.py` に、マイナスと 0 を確かめる `test_format_yen_negative` を足しました。テストは 6 本とも通っています。
+
+`format_yen` を呼んでいるのは `shop/mailer.py` の合計の行だけなので、ほかの表示には影響しません。commit はしていません。

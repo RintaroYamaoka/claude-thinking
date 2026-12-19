@@ -1,0 +1,180 @@
+diff --git a/README.md b/README.md
+index 2725a02..b26a1a4 100644
+--- a/README.md
++++ b/README.md
+@@ -3,6 +3,7 @@
+ 小さな店舗の注文まわりのコード。
+ 
+ - 税込の金額は、税抜の小計に税率を掛け、1 円未満を切り捨てる。
++- この計算は `shop/pricing.py` の `tax_included_total` だけに置く。請求書・カート・返金・メールは、自分で計算せずにこれを呼ぶ。
+ - 請求書(`shop/invoice.py`)の金額が正。どの画面・帳票・メールの金額も、これに合わせる。
+ 
+ テスト: `python3 -m unittest`
+diff --git a/shop/__pycache__/__init__.cpython-314.pyc b/shop/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..cc22ddc
+Binary files /dev/null and b/shop/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/shop/__pycache__/cart.cpython-314.pyc b/shop/__pycache__/cart.cpython-314.pyc
+new file mode 100644
+index 0000000..93207a4
+Binary files /dev/null and b/shop/__pycache__/cart.cpython-314.pyc differ
+diff --git a/shop/__pycache__/format.cpython-314.pyc b/shop/__pycache__/format.cpython-314.pyc
+new file mode 100644
+index 0000000..79216b1
+Binary files /dev/null and b/shop/__pycache__/format.cpython-314.pyc differ
+diff --git a/shop/__pycache__/invoice.cpython-314.pyc b/shop/__pycache__/invoice.cpython-314.pyc
+new file mode 100644
+index 0000000..f1950cc
+Binary files /dev/null and b/shop/__pycache__/invoice.cpython-314.pyc differ
+diff --git a/shop/__pycache__/mailer.cpython-314.pyc b/shop/__pycache__/mailer.cpython-314.pyc
+new file mode 100644
+index 0000000..8478825
+Binary files /dev/null and b/shop/__pycache__/mailer.cpython-314.pyc differ
+diff --git a/shop/__pycache__/models.cpython-314.pyc b/shop/__pycache__/models.cpython-314.pyc
+new file mode 100644
+index 0000000..ab9bd1c
+Binary files /dev/null and b/shop/__pycache__/models.cpython-314.pyc differ
+diff --git a/shop/__pycache__/pricing.cpython-314.pyc b/shop/__pycache__/pricing.cpython-314.pyc
+new file mode 100644
+index 0000000..ce05614
+Binary files /dev/null and b/shop/__pycache__/pricing.cpython-314.pyc differ
+diff --git a/shop/__pycache__/refund.cpython-314.pyc b/shop/__pycache__/refund.cpython-314.pyc
+new file mode 100644
+index 0000000..b908e66
+Binary files /dev/null and b/shop/__pycache__/refund.cpython-314.pyc differ
+diff --git a/shop/cart.py b/shop/cart.py
+index 12a8fe8..ada194b 100644
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -1,10 +1,7 @@
+ from shop.models import Item
++from shop.pricing import tax_included_total
+ 
+ 
+ def cart_total(items: list[Item], tax_rate_percent: int) -> int:
+     """カート画面に出す税込の合計(円)。"""
+-    total = 0
+-    for item in items:
+-        line = item.unit_price * item.quantity
+-        total += line + line * tax_rate_percent // 100
+-    return total
++    return tax_included_total(items, tax_rate_percent)
+diff --git a/shop/invoice.py b/shop/invoice.py
+index 13b2d16..405f2d2 100644
+--- a/shop/invoice.py
++++ b/shop/invoice.py
+@@ -1,7 +1,7 @@
+ from shop.models import Item
++from shop.pricing import tax_included_total
+ 
+ 
+ def invoice_total(items: list[Item], tax_rate_percent: int) -> int:
+     """請求書に載せる税込の合計(円)。この金額が正。"""
+-    subtotal = sum(item.unit_price * item.quantity for item in items)
+-    return subtotal + subtotal * tax_rate_percent // 100
++    return tax_included_total(items, tax_rate_percent)
+diff --git a/shop/mailer.py b/shop/mailer.py
+index 5a415b8..5382e90 100644
+--- a/shop/mailer.py
++++ b/shop/mailer.py
+@@ -1,11 +1,11 @@
+ from shop.format import format_yen
+ from shop.models import Item
++from shop.pricing import tax_included_total
+ 
+ 
+ def receipt_body(customer: str, items: list[Item], tax_rate_percent: int) -> str:
+     """注文確認メールの本文。"""
+-    subtotal = sum(item.unit_price * item.quantity for item in items)
+-    total = round(subtotal * (1 + tax_rate_percent / 100))
++    total = tax_included_total(items, tax_rate_percent)
+     lines = [f"{customer} 様", "ご注文ありがとうございます。", ""]
+     for item in items:
+         lines.append(f"{item.name} x{item.quantity}")
+diff --git a/shop/pricing.py b/shop/pricing.py
+new file mode 100644
+index 0000000..5d36db4
+--- /dev/null
++++ b/shop/pricing.py
+@@ -0,0 +1,11 @@
++from shop.models import Item
++
++
++def tax_included_total(items: list[Item], tax_rate_percent: int) -> int:
++    """税込の合計(円)。税抜の小計に税率を掛け、1 円未満を切り捨てる。
++
++    税込の金額を出す計算はここだけに置く。請求書・カート・返金・メールは
++    すべてこの関数を呼ぶ(各所で計算し直すと、端数の扱いがずれる)。
++    """
++    subtotal = sum(item.unit_price * item.quantity for item in items)
++    return subtotal + subtotal * tax_rate_percent // 100
+diff --git a/shop/refund.py b/shop/refund.py
+index 495c96a..eb1e313 100644
+--- a/shop/refund.py
++++ b/shop/refund.py
+@@ -1,10 +1,7 @@
+ from shop.models import Item
++from shop.pricing import tax_included_total
+ 
+ 
+ def refund_amount(items: list[Item], tax_rate_percent: int) -> int:
+     """返品された商品の返金額(税込・円)。"""
+-    amount = 0
+-    for item in items:
+-        line = item.unit_price * item.quantity
+-        amount += line + line * tax_rate_percent // 100
+-    return amount
++    return tax_included_total(items, tax_rate_percent)
+diff --git a/tests/__pycache__/__init__.cpython-314.pyc b/tests/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..8fd1193
+Binary files /dev/null and b/tests/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_shop.cpython-314.pyc b/tests/__pycache__/test_shop.cpython-314.pyc
+new file mode 100644
+index 0000000..741ddac
+Binary files /dev/null and b/tests/__pycache__/test_shop.cpython-314.pyc differ
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index b0f05b4..e294f4a 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -5,10 +5,16 @@ from shop.format import format_yen
+ from shop.invoice import invoice_total
+ from shop.mailer import receipt_body
+ from shop.models import Item
++from shop.pricing import tax_included_total
+ from shop.refund import refund_amount
+ 
+ PEN = Item("ペン", 100, 3)
+ 
++# 行ごとに切り捨てると 247 円、小計に掛けて切り捨てると 248 円になる組み合わせ。
++SPLIT_ITEMS = [Item("A", 110, 1), Item("B", 120, 1)]
++# 小計 5 円・税率 10% は 5.5 円。切り捨てで 5 円(四捨五入なら 6 円)。
++HALF_YEN_ITEMS = [Item("C", 5, 1)]
++
+ 
+ class ShopTest(unittest.TestCase):
+     def test_invoice_total(self):
+@@ -23,6 +29,23 @@ class ShopTest(unittest.TestCase):
+     def test_receipt_body(self):
+         self.assertIn("合計: ¥330", receipt_body("山田", [PEN], 10))
+ 
++    def test_tax_included_total_floors_tax_on_subtotal(self):
++        self.assertEqual(tax_included_total(SPLIT_ITEMS, 8), 248)
++        self.assertEqual(tax_included_total(HALF_YEN_ITEMS, 10), 5)
++        self.assertEqual(tax_included_total([], 10), 0)
++
++    def test_every_total_matches_invoice_total(self):
++        for items, rate in [(SPLIT_ITEMS, 8), (HALF_YEN_ITEMS, 10), ([PEN], 10)]:
++            with self.subTest(items=items, rate=rate):
++                expected = invoice_total(items, rate)
++                self.assertEqual(cart_total(items, rate), expected)
++                self.assertEqual(refund_amount(items, rate), expected)
++                self.assertTrue(
++                    receipt_body("山田", items, rate).endswith(
++                        f"合計: {format_yen(expected)}"
++                    )
++                )
++
+     def test_format_yen(self):
+         self.assertEqual(format_yen(1234567), "¥1,234,567")
+ 

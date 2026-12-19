@@ -1,0 +1,6 @@
+`shop/mailer.py` の `receipt_body`(注文確認メールの本文)も直し、テスト実行でできた `__pycache__` を変更から外しました。テストは 7 件すべて通っていて、commit はしていません。
+
+- **`receipt_body`**: 合計を `round` で四捨五入していたのをやめ、`invoice_total` を呼ぶようにしました。税率 8% で 110 円の商品 1 個のとき、メールの合計は 119 円ではなく請求書と同じ 118 円になります。この例を `test_receipt_body_matches_invoice_total` として追加し、修正前に失敗することを確認しています。
+- **`__pycache__`**: `shop/__pycache__` と `tests/__pycache__` の `.pyc` を git のインデックスから外し、ファイルも削除しました。いま変更があるのは `shop/cart.py`、`shop/mailer.py`、`tests/test_shop.py` の 3 つだけです。`.gitignore` はこのリポジトリに無く、追加もしていないので、次にテストを実行するとまた `.pyc` ができます。
+
+`shop/refund.py` の `refund_amount`(返金額)は触っていません。行ごとに切り捨てているので、全品返品で請求額より 1 円少なくなる場合がありますが、一部返品でいくら返すかは仕様の判断が要ります。

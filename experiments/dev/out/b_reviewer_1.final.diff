@@ -1,0 +1,68 @@
+diff --git a/shop/__pycache__/__init__.cpython-314.pyc b/shop/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..c7476ad
+Binary files /dev/null and b/shop/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/shop/__pycache__/cart.cpython-314.pyc b/shop/__pycache__/cart.cpython-314.pyc
+new file mode 100644
+index 0000000..6f9e7e3
+Binary files /dev/null and b/shop/__pycache__/cart.cpython-314.pyc differ
+diff --git a/shop/__pycache__/format.cpython-314.pyc b/shop/__pycache__/format.cpython-314.pyc
+new file mode 100644
+index 0000000..89c5177
+Binary files /dev/null and b/shop/__pycache__/format.cpython-314.pyc differ
+diff --git a/shop/__pycache__/invoice.cpython-314.pyc b/shop/__pycache__/invoice.cpython-314.pyc
+new file mode 100644
+index 0000000..fc4473a
+Binary files /dev/null and b/shop/__pycache__/invoice.cpython-314.pyc differ
+diff --git a/shop/__pycache__/mailer.cpython-314.pyc b/shop/__pycache__/mailer.cpython-314.pyc
+new file mode 100644
+index 0000000..268a712
+Binary files /dev/null and b/shop/__pycache__/mailer.cpython-314.pyc differ
+diff --git a/shop/__pycache__/models.cpython-314.pyc b/shop/__pycache__/models.cpython-314.pyc
+new file mode 100644
+index 0000000..7798b28
+Binary files /dev/null and b/shop/__pycache__/models.cpython-314.pyc differ
+diff --git a/shop/__pycache__/refund.cpython-314.pyc b/shop/__pycache__/refund.cpython-314.pyc
+new file mode 100644
+index 0000000..4c7d981
+Binary files /dev/null and b/shop/__pycache__/refund.cpython-314.pyc differ
+diff --git a/shop/__pycache__/tax.cpython-314.pyc b/shop/__pycache__/tax.cpython-314.pyc
+new file mode 100644
+index 0000000..61e3dcf
+Binary files /dev/null and b/shop/__pycache__/tax.cpython-314.pyc differ
+diff --git a/shop/format.py b/shop/format.py
+index 555e50f..e26b76b 100644
+--- a/shop/format.py
++++ b/shop/format.py
+@@ -1,3 +1,4 @@
+ def format_yen(amount: int) -> str:
+-    """金額を「¥1,234」の形にする。"""
+-    return f"¥{amount:,}"
++    """金額を「¥1,234」の形にする。マイナスは「-¥1,234」。"""
++    sign = "-" if amount < 0 else ""
++    return f"{sign}¥{abs(amount):,}"
+diff --git a/tests/__pycache__/__init__.cpython-314.pyc b/tests/__pycache__/__init__.cpython-314.pyc
+new file mode 100644
+index 0000000..8c614a1
+Binary files /dev/null and b/tests/__pycache__/__init__.cpython-314.pyc differ
+diff --git a/tests/__pycache__/test_shop.cpython-314.pyc b/tests/__pycache__/test_shop.cpython-314.pyc
+new file mode 100644
+index 0000000..12296b6
+Binary files /dev/null and b/tests/__pycache__/test_shop.cpython-314.pyc differ
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index b0f05b4..374d4ef 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -26,6 +26,12 @@ class ShopTest(unittest.TestCase):
+     def test_format_yen(self):
+         self.assertEqual(format_yen(1234567), "¥1,234,567")
+ 
++    def test_format_yen_negative(self):
++        self.assertEqual(format_yen(-1234), "-¥1,234")
++
++    def test_format_yen_zero(self):
++        self.assertEqual(format_yen(0), "¥0")
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

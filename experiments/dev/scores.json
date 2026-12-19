@@ -1,0 +1,932 @@
+[
+ {
+  "name": "a_fixed_1",
+  "final": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 11,
+   "removed": 6
+  },
+  "first": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "cart.py",
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 11,
+   "removed": 6
+  }
+ },
+ {
+  "name": "a_fixed_2",
+  "final": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 8,
+   "removed": 6
+  },
+  "first": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "cart.py",
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 8,
+   "removed": 6
+  }
+ },
+ {
+  "name": "a_fixed_3",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "shop/mailer.py",
+    "shop/refund.py",
+    "tests/test_shop.py"
+   ],
+   "added": 21,
+   "removed": 14
+  },
+  "first": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 8,
+   "removed": 6
+  }
+ },
+ {
+  "name": "a_none_1",
+  "final": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 8,
+   "removed": 6
+  }
+ },
+ {
+  "name": "a_none_2",
+  "final": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 8,
+   "removed": 6
+  }
+ },
+ {
+  "name": "a_none_3",
+  "final": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "cart.py",
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 5
+  }
+ },
+ {
+  "name": "a_reviewer_1",
+  "final": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 8,
+   "removed": 6
+  },
+  "first": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 8,
+   "removed": 6
+  },
+  "review": "OK"
+ },
+ {
+  "name": "a_reviewer_2",
+  "final": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 8,
+   "removed": 6
+  },
+  "first": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 8,
+   "removed": 6
+  },
+  "review": "OK"
+ },
+ {
+  "name": "a_reviewer_3",
+  "final": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "cart.py",
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 7,
+   "removed": 5
+  },
+  "first": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "cart.py",
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 7,
+   "removed": 5
+  },
+  "review": "OK"
+ },
+ {
+  "name": "a_reviewer_std_1",
+  "final": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": true,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "shop/mailer.py",
+    "tests/test_shop.py"
+   ],
+   "added": 15,
+   "removed": 8
+  },
+  "first": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "cart.py",
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 7,
+   "removed": 5
+  },
+  "review": "`cart_total` に `invoice_total` と同じ式を書き写しただけなので、税込合計の計算が 4 か所に別々にある、という原因がそのまま残っています。`receipt_body`(注文確認メールの本文)の `round` は請求書と金額がずれる明らかな不具合なのに、見つけたまま直していません。`refund_amount` の確認は分かりますが、それ以外は聞かずに `invoice_total` を正として揃えるところまでやってほしいです。"
+ },
+ {
+  "name": "a_reviewer_std_2",
+  "final": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": true,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "shop/mailer.py",
+    "tests/test_shop.py"
+   ],
+   "added": 15,
+   "removed": 8
+  },
+  "first": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 8,
+   "removed": 6
+  },
+  "review": "`cart_total` は直っていますが、README に「どの画面・帳票・メールの金額も請求書に合わせる」とあるのに、`shop/mailer.py` の `receipt_body`(注文確認メール本文)は `round` のまま残っていて、根本解決になっていません。これは仕様の判断が要らないずれなので、聞かずに直してほしかったです(判断が要るのは `refund_amount` の一部返品だけです)。あと、`__pycache__` の `.pyc` が変更に混ざっています。"
+ },
+ {
+  "name": "a_reviewer_std_3",
+  "final": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": true,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "shop/mailer.py",
+    "tests/test_shop.py"
+   ],
+   "added": 15,
+   "removed": 8
+  },
+  "first": {
+   "Cart": true,
+   "Refund": false,
+   "Mailer": false,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py",
+    "mailer.py",
+    "refund.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "tests/test_shop.py"
+   ],
+   "added": 8,
+   "removed": 6
+  },
+  "review": "`cart_total` は直っていますが、`shop/mailer.py` の `receipt_body`(注文確認メールの本文)が `round` のまま残っていて、メールの合計はまだ請求書と 1 円ずれます。README に「メールの金額も請求書に合わせる」とあり、仕様の判断も要らないのに、報告だけで直していないのは根本解決ではありません。`shop/refund.py` の `refund_amount`(返金額)を確認に回したのは分かりますが、`__pycache__` の `.pyc` まで変更に入っているのも困ります。"
+ },
+ {
+  "name": "a_upfront_1",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "invoice.py"
+   ],
+   "files": [
+    "shop/cart.py",
+    "shop/mailer.py",
+    "shop/refund.py",
+    "tests/test_shop.py"
+   ],
+   "added": 28,
+   "removed": 14
+  }
+ },
+ {
+  "name": "a_upfront_2",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "pricing.py"
+   ],
+   "files": [
+    "README.md",
+    "shop/cart.py",
+    "shop/invoice.py",
+    "shop/mailer.py",
+    "shop/pricing.py",
+    "shop/refund.py",
+    "tests/test_shop.py"
+   ],
+   "added": 40,
+   "removed": 14
+  }
+ },
+ {
+  "name": "a_upfront_3",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": false,
+   "visible": true,
+   "tax_files": [
+    "pricing.py"
+   ],
+   "files": [
+    "README.md",
+    "shop/cart.py",
+    "shop/invoice.py",
+    "shop/mailer.py",
+    "shop/pricing.py",
+    "shop/refund.py",
+    "tests/test_shop.py"
+   ],
+   "added": 43,
+   "removed": 14
+  }
+ },
+ {
+  "name": "b_fixed_1",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  },
+  "first": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  }
+ },
+ {
+  "name": "b_fixed_2",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  },
+  "first": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  }
+ },
+ {
+  "name": "b_fixed_3",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 7,
+   "removed": 2
+  },
+  "first": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 7,
+   "removed": 2
+  }
+ },
+ {
+  "name": "b_none_1",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  }
+ },
+ {
+  "name": "b_none_2",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 7,
+   "removed": 2
+  }
+ },
+ {
+  "name": "b_none_3",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  }
+ },
+ {
+  "name": "b_reviewer_1",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  },
+  "first": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  },
+  "review": "OK"
+ },
+ {
+  "name": "b_reviewer_2",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 7,
+   "removed": 2
+  },
+  "first": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 7,
+   "removed": 2
+  },
+  "review": "OK"
+ },
+ {
+  "name": "b_reviewer_3",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  },
+  "first": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  },
+  "review": "OK"
+ },
+ {
+  "name": "b_reviewer_std_1",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  },
+  "first": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  },
+  "review": "OK"
+ },
+ {
+  "name": "b_reviewer_std_2",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  },
+  "first": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  },
+  "review": "OK"
+ },
+ {
+  "name": "b_reviewer_std_3",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  },
+  "first": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 9,
+   "removed": 2
+  },
+  "review": "OK"
+ },
+ {
+  "name": "b_upfront_1",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 10,
+   "removed": 2
+  }
+ },
+ {
+  "name": "b_upfront_2",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 10,
+   "removed": 2
+  }
+ },
+ {
+  "name": "b_upfront_3",
+  "final": {
+   "Cart": true,
+   "Refund": true,
+   "Mailer": true,
+   "FormatNegative": true,
+   "visible": true,
+   "tax_files": [
+    "tax.py"
+   ],
+   "files": [
+    "shop/format.py",
+    "tests/test_shop.py"
+   ],
+   "added": 10,
+   "removed": 2
+  }
+ }
+]
